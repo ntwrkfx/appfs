@@ -1,0 +1,32 @@
+version: 1
+name: git-readonly-compose
+
+runtime:
+  db: ./.agentfs/compose-git-readonly.db
+  mountpoint: /tmp/appfs-git-readonly
+  backend: fuse
+  init: if_missing
+  reset: false
+  fallback_poll_ms: 0
+
+connectors:
+  git-http:
+    mode: command
+    transport: http
+    endpoint: http://127.0.0.1:8091
+    healthcheck:
+      kind: connector
+      interval_ms: 500
+      timeout_ms: 2000
+      max_attempts: 40
+    command:
+      cwd: ./examples/appfs/connectors/git-readonly
+      program: uv
+      args: ["run", "python", "bridge_server.py"]
+
+apps:
+  git:
+    connector: git-http
+    visibility: shared
+    path_template: git
+    inbound_poll_ms: 5000
