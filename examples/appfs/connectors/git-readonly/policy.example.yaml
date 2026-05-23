@@ -1,0 +1,25 @@
+version: 1
+mode: read_only
+
+repositories:
+  - id: ntwrkfx/intelligence-factory
+    provider: github
+    owner: ntwrkfx
+    repo: intelligence-factory
+    default_ref: main
+    graph_views:
+      enabled: true
+      list_glob: lists/*.yaml
+      ontology_paths:
+        - graph/ontology.yaml
+        - graph/edge-types.yaml
+        - graph/scoring-model.yaml
+    refresh:
+      repo_ms: 30000
+      prs_ms: 30000
+      workflows_ms: 30000
+
+rules:
+  expose_tokens: false
+  allow_mutation: false
+  allow_local_worktree: false
